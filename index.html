@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>课程目录 · 图像处理互动工作坊</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(130deg,#e6f4f9,#f6fafc 55%,#eaf5f9);min-height:100vh;color:#123452;font:16px/1.5 system-ui,"Microsoft YaHei",sans-serif}
+header{background:#ffffffeb;border-bottom:1px solid #d9e8ef}
+.bar,main{width:min(1220px,94%);margin:auto}
+.bar,.brand,.line,.foot{display:flex;align-items:center;justify-content:space-between}
+.bar{height:70px}.brand{font-size:21px;font-weight:700;gap:10px}
+.bar span{color:#007887;font-size:15px;font-weight:600}
+main{display:grid;grid-template-columns:34% 1fr;gap:32px;padding:28px 0}
+.line{min-height:49px;margin-bottom:14px;gap:8px}
+h1,h2,h3{margin:0;line-height:1.4}
+h1,h2{font-size:clamp(20px,2vw,27px)}
+h2 small{font-size:16px;color:#007d90;display:inline-block;margin-right:14px}
+.line span,.foot{color:#60798c;font-size:14px}
+nav,.card,.pending,select{border:1px solid #dbe9ef;background:white;border-radius:18px;box-shadow:0 6px 24px #19476308}
+nav{padding:10px}
+a{color:inherit;text-decoration:none}
+nav a{display:flex;align-items:center;padding:0 13px;gap:14px;min-height:clamp(42px,5.2vh,55px);border-radius:9px;font-size:clamp(14px,1.24vw,16px);font-weight:550}
+nav a::after{content:'›';font:22px Arial;margin-left:auto;color:#8ca6b3}
+nav b{font-variant-numeric:tabular-nums;color:#7992a5}
+nav a:hover{background:#f1f8fb}
+nav a[aria-current]{background:#daf4f8;box-shadow:inset 4px 0 #00859a;font-weight:700}
+nav a[aria-current],nav a[aria-current] b,nav a[aria-current]::after{color:#006d83}
+#cards{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.card{display:flex;flex-direction:column;overflow:hidden;padding:9px}
+.photo{position:relative;aspect-ratio:2.12;overflow:hidden;border-radius:12px;background:#edf6fa}
+.photo img{display:block;width:100%;height:100%;object-fit:cover;position:absolute}
+.photo img+img{clip-path:inset(0 0 0 50%)}
+.split::after{content:"";position:absolute;inset:0 auto 0 50%;border-left:2px solid white}
+h3{font-size:clamp(16px,1.44vw,20px);padding:16px 9px 10px}
+h3 small{display:block;color:#597d90;letter-spacing:1px;font-size:13px;margin-bottom:4px}
+.foot{margin-top:auto;padding:0 9px 8px;min-height:44px}
+a.card{border-color:#55b9c6;box-shadow:0 5px 20px #008ba314}
+a.card:hover{border-color:#007f91;box-shadow:0 7px 22px #007e9126}
+a.card small{color:#007c90}
+.enter{background:#007f91;color:white;padding:8px 16px;border-radius:9px;font-weight:600}
+.pending{padding:64px 24px;text-align:center;color:#617c8d;grid-column:1/-1}
+select{display:none}
+:focus-visible{outline:3px solid #df982b;outline-offset:2px}
+@media(max-width:1000px){main{gap:17px;grid-template-columns:36% 1fr}nav a{gap:7px;padding:6px 9px}#cards{gap:12px}}
+@media(max-width:820px){
+main{display:block;padding:14px 0}.bar{height:58px}.brand{font-size:18px;gap:5px}.bar span,nav{display:none}
+select{display:block;width:100%;padding:11px;font:inherit;font-size:15px;color:inherit;border-radius:10px}
+.line{min-height:30px;margin:6px 0 10px}h1{font-size:18px}h2{margin-top:12px}h2 small{font-size:14px}
+}
+@media(max-width:560px){#cards{grid-template-columns:1fr}.card{padding:7px}h3{padding:11px 7px 4px;font-size:18px}h3 small{display:inline;margin-right:10px}.foot{padding:3px 7px 6px;min-height:32px}.photo{aspect-ratio:2.65}}
+</style>
+</head>
+<body>
+<header><div class="bar"><div class="brand"><svg width="34" height="32" viewBox="0 0 40 32" fill="none" stroke="#007f91" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 21L15 6l10 12 5-6 8 10M4 27q7-3 16 0t16 0"/><circle cx="26" cy="6" r="3" stroke="none" fill="#eaa343"/></svg>图像处理互动工作坊</div><span>课程目录</span></div></header>
+<main>
+<aside>
+<div class="line"><h1>课程大纲</h1><span>共 14 讲</span></div>
+<nav aria-label="课程大纲"></nav>
+<select aria-label="选择课程"></select>
+</aside>
+<section aria-live="polite">
+<div class="line"><h2 id="lesson"></h2></div>
+<div id="cards"></div>
+</section>
+</main>
+<template id="nine">
+<article class="card">
+<div class="photo"><img src="assets/construction.webp" alt=""></div>
+<h3><small>09.1</small>直方图均衡化</h3><div class="foot">筹备中</div>
+</article>
+<article class="card">
+<div class="photo"><img src="assets/construction.webp" alt=""></div>
+<h3><small>09.2</small>CLAHE</h3><div class="foot">筹备中</div>
+</article>
+<a class="card" href="dehaze/index.html">
+<div class="photo split"><img src="assets/before.webp" alt="雾中林道"><img src="assets/after.webp" alt="林道去雾效果"></div>
+<h3><small>09.3</small>暗通道去雾与低光照增强</h3><div class="foot">4 个互动模块<span class="enter">进入实验 →</span></div>
+</a>
+</template>
+<script>
+const courses=[
+ '图像处理绪论','图像处理基础上 + PS教学','图像处理基础下 + AIGC工具应用教学',
+ '编程实践基础','图像生成模型上','图像生成模型下','图像插值与超分辨率重建',
+ '图像滤波与图像去噪','图像像素操作和低光照增强','图像修复','图像转换','图像风格化',
+ '扩散模型专题','前沿技术专题'
+]
+const nav=document.querySelector('nav')
+const picker=document.querySelector('select')
+const cards=document.getElementById('cards')
+courses.forEach((name,index)=>{
+ const number=String(index+1).padStart(2,'0')
+ const link=document.createElement('a')
+ link.href='#'+number
+ link.innerHTML='<b>'+number+'</b>'+name
+ nav.append(link)
+ picker.add(new Option(number+'　'+name,number))
+})
+function showLesson(){
+ const number=/^#(0[1-9]|1[0-4])$/.test(location.hash)?location.hash.slice(1):'09'
+ picker.value=number
+ for(const link of nav.children){
+  if(link.hash==='#'+number) link.setAttribute('aria-current','page')
+  else link.removeAttribute('aria-current')
+ }
+ document.getElementById('lesson').innerHTML='<small>第 '+number+' 讲</small>'+courses[Number(number)-1]
+ if(number==='09') cards.replaceChildren(document.getElementById('nine').content.cloneNode(true))
+ else cards.innerHTML='<div class="pending">本讲互动实验正在筹备中</div>'
+}
+// 兼容旧版课程二维码
+if(/^#[1-4]$/.test(location.hash)) location.replace('dehaze/index.html'+location.hash)
+picker.onchange=()=>location.hash=picker.value
+window.addEventListener('hashchange',showLesson)
+showLesson()
+</script>
+</body>
+</html>

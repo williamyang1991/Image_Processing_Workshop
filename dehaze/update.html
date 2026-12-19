@@ -1,0 +1,8 @@
+<!doctype html><meta charset=utf-8><title>更新离线样例</title><style>body{max-width:600px;margin:10vh auto;padding:24px;color:#123452;background:#f3f8fb;font:18px/2 sans-serif}input{display:block;margin:24px 0}a{color:#007f91}</style><h2>更新离线样例</h2>替换同名图片后，选择完整的 sample 文件夹。浏览器可能提示“上传”，本页只在本机读取文件。<input type=file webkitdirectory multiple><div></div><script>
+document.querySelector('input').onchange=async e=>{
+let d=document.querySelector('div'),pack={};d.textContent='正在读取…'
+for(let f of e.target.files){let path=f.webkitRelativePath.split('/').slice(-3).join('/');if(!/^sample\/[\w-]+\/[\w-]+\.(png|jpg|bmp|webp)$/.test(path))continue
+pack[path]=await new Promise(res=>{let r=new FileReader();r.onload=()=>res(r.result);r.readAsDataURL(f)})}
+const missing=["sample/01-fog/flowers.webp", "sample/01-fog/mountains.webp", "sample/01-fog/sky.webp", "sample/01-fog/village.webp", "sample/02-dark/campus.jpg", "sample/02-dark/coast.jpg", "sample/02-dark/food.jpg", "sample/02-dark/forest.jpg", "sample/02-dark/garden.jpg", "sample/03-dehaze/canon3.bmp", "sample/03-dehaze/forest1.jpg", "sample/03-dehaze/maple.jpg", "sample/03-dehaze/mountain.jpg", "sample/03-dehaze/tiananmen1.png", "sample/04-night/2045.jpg", "sample/04-night/2064.jpg", "sample/04-night/2066.jpg", "sample/04-night/3013.jpg", "sample/04-night/hall.jpg"].filter(path=>!pack[path]);if(missing.length){d.textContent='缺少 '+missing.join('、');return}
+let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['window.OFFLINE='+JSON.stringify(pack)],{type:'text/javascript'}));a.download='offline.js';a.textContent='下载 offline.js';d.textContent='请用下载的文件覆盖 index.html 旁边的 offline.js，再刷新网页。 ';d.append(a)}
+</script>
